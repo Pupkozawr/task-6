@@ -1,7 +1,7 @@
 import os
 import time
-import socket
 import pytest
+import requests
 from subprocess import Popen, PIPE
 from pathlib import Path
 from random import randint
@@ -9,14 +9,20 @@ from random import randint
 from ru.hse.client.Client import Client
 
 
-def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
-    deadline = time.time() + timeout_s
-    while time.time() < deadline:
+def _wait_server(host: str, port: int, timeout_s: float = 10.0) -> None:
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
         try:
-            with socket.create_connection((host, port), timeout=0.3):
+            response = requests.post(
+                f"http://{host}:{port}/login",
+                json={"login": "__readiness_probe__", "password": "probe"},
+                timeout=0.3,
+            )
+            if response.status_code == 200:
                 return
-        except OSError:
-            time.sleep(0.1)
+        except requests.RequestException:
+            pass
+        time.sleep(0.1)
     raise RuntimeError(f"Server did not start on {host}:{port} within {timeout_s}s")
 
 
@@ -41,7 +47,7 @@ class TestServerClientSystem:
             text=True,
         )
 
-        _wait_port("127.0.0.1", 7000, timeout_s=12)
+        _wait_server("127.0.0.1", 7000, timeout_s=12)
 
         yield "local-server"
 

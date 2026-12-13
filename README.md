@@ -13,4 +13,4 @@ python -m venv .venv
 
 `reports/factual.md` - фактические результаты локальной цепочки, `reports/tests-analysis.md` - дополнительное обследование тестов, `reports/analytical.md` - объяснения изменений. GitHub Actions запускает те же команды на push/pull_request, публикует основной отчёт в Summary и все отчёты как artifact `analysis-report`. Ненулевой код любой основной проверки делает workflow неуспешным.
 
-Для сдачи загрузите проект в публичный GitHub-репозиторий, внесите его настоящий URL в GitHubURL.txt и дождитесь успешного Actions. Локальные результаты не являются подтверждением запуска Actions.
+Репозиторий: https://github.com/Pupkozawr/task-6. Запуски проверок и отчёты доступны на вкладке Actions. Ссылка также записана в GitHubURL.txt.
