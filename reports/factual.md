@@ -8,7 +8,7 @@
 
 ```text
 All done!   
-21 files would be left unchanged.
+20 files would be left unchanged.
 
 ```
 
@@ -39,7 +39,7 @@ All done!
 Код возврата: 0
 
 ```text
- INFO Checking project configured at `C:\Users\user\Downloads\Task 6\pyrefly.toml`
+ INFO Checking project configured at `/home/runner/work/task-6/task-6/pyrefly.toml`
  INFO 0 errors
 
 ```
@@ -61,7 +61,7 @@ All done!
 Код возврата: 0
 
 ```text
-Run started:2026-12-13 16:30:33.814254+00:00
+Run started:2026-12-13 16:49:51.722011+00:00
 
 Test results:
 	No issues identified.
@@ -87,7 +87,7 @@ Files skipped (0):
 [main]	INFO	profile exclude tests: None
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
-[main]	INFO	running on Python 3.12.14
+[main]	INFO	running on Python 3.12.16
 
 ```
 
@@ -100,6 +100,6 @@ Files skipped (0):
 ```text
 ........................................................................ [ 90%]
 ........                                                                 [100%]
-80 passed in 13.93s
+80 passed in 6.15s
 
 ```
