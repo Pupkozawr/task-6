@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.cache/
+dist/
+server/*.log
+server/*.db
+server/accounts.*
